@@ -119,7 +119,9 @@ pytest
 
 The first command checks your computer. The second runs the project's tests, which compare the bearing calculations with CWRU's published values.
 
-**You should see** `Ready.` from the first command and `34 passed, 6 skipped` from the second. The skipped tests need the data from Step 8.
+**You should see** `Ready.` from the first command and `66 passed, 6 skipped` from the second. The skipped tests need the data from Step 8.
+
+**If you see "An Application Control policy has blocked this file":** Windows did not recognize a newly installed file. Wait a minute and run the same command again. This cleared the block when it happened on this project. It can appear again the first time another package is used, such as scikit-learn in Stage 4. Leave Windows protection switched on.
 
 ## Step 8. Download the data and build the database
 
@@ -130,7 +132,35 @@ pytest
 
 The first command downloads 40 recordings from CWRU and builds the database. How long it takes depends on your internet connection. If it stops, run it again and it continues with the files that are missing.
 
-**You should see** a small table with 101 normal windows, then `40 passed` from `pytest`.
+**You should see** a small table with 101 normal windows, then `72 passed` from `pytest`.
+
+Now calculate the features and draw the charts:
+
+```powershell
+python scripts/build_features.py
+python scripts/plot_spectra.py
+```
+
+**You should see** `Saved 1146 rows of features.` and two pictures in `reports/figures`.
+
+Then train and test the models:
+
+```powershell
+python scripts/train_model.py
+python scripts/plot_results.py
+```
+
+**You should see** a table of scores ending with `A7 missed`. That is the expected result, not an error. [Stage 4 explained](10-stage-4-explained.md) says why. Scores on Windows may differ very slightly.
+Whenever you run `build_dataset.py` again, run `build_features.py` again too, because the database is rebuilt from scratch.
+
+Finally, run the test on new bearings. It downloads 36 more recordings:
+
+```powershell
+python scripts/evaluate_fan_end.py
+python scripts/plot_fan_end.py
+```
+
+**You should see** `Target passed`. Read [Stage 4b explained](12-stage-4b-explained.md) before quoting the score, because the model also raises many false alarms.
 
 ## Step 9. Start tracking with Git
 

@@ -12,7 +12,15 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IMPORT_NAMES = {"scikit-learn": "sklearn", "PyYAML": "yaml"}
+IMPORT_NAMES = {"scikit-learn": ["sklearn"], "PyYAML": ["yaml"]}
+# These packages load most of their files only when a part is used, so check the
+# parts this project needs.
+PARTS = {
+    "scipy": ["scipy.io", "scipy.signal", "scipy.stats"],
+    "scikit-learn": ["sklearn.ensemble", "sklearn.linear_model", "sklearn.tree"],
+    "matplotlib": ["matplotlib.pyplot"],
+}
+BLOCKED = "Windows is checking a new file. Wait a minute, then run this again."
 
 
 def pinned_packages() -> dict[str, str]:
@@ -53,9 +61,13 @@ def main() -> int:
         try:
             installed = version(package)
             if package != "ruff":  # ruff is a command, not an importable library
-                importlib.import_module(IMPORT_NAMES.get(package, package.replace("-", "_")))
+                default = [package.replace("-", "_")]
+                for module in IMPORT_NAMES.get(package, default) + PARTS.get(package, []):
+                    importlib.import_module(module)
         except (PackageNotFoundError, ImportError) as error:
-            report(False, f"{package}: {error}", "Run pip install -r requirements-dev.txt")
+            blocked = "Application Control" in str(error)
+            fix = BLOCKED if blocked else "Run pip install -r requirements-dev.txt"
+            report(False, f"{package}: {error}", fix)
         else:
             report(
                 installed == expected,

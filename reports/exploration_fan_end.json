@@ -1,0 +1,35 @@
+{
+  "improved_model": {
+    "macro_f1": 0.9011697896228889,
+    "f1_inner_race": 0.9428989751098097,
+    "f1_outer_race": 0.9217134416543574,
+    "f1_ball": 0.8388969521044993,
+    "recall_inner_race": 0.9252873563218391,
+    "recall_outer_race": 0.896551724137931,
+    "recall_ball": 0.8304597701149425,
+    "faults_called_normal": 0.03735632183908046,
+    "normals_called_faulty": 0.7326732673267327
+  },
+  "improved_model_with_wrong_bearing_geometry": {
+    "macro_f1": 0.15621807650728478,
+    "f1_inner_race": 0.0392156862745098,
+    "f1_outer_race": 0.0,
+    "f1_ball": 0.4294385432473445,
+    "recall_inner_race": 0.020114942528735632,
+    "recall_outer_race": 0.0,
+    "recall_ball": 0.8132183908045977,
+    "faults_called_normal": 0.045019157088122604,
+    "normals_called_faulty": 0.6732673267326733
+  },
+  "two_steps": {
+    "macro_f1": 0.912329930069182,
+    "f1_inner_race": 0.9428989751098097,
+    "f1_outer_race": 0.9082969432314411,
+    "f1_ball": 0.8857938718662952,
+    "recall_inner_race": 0.9252873563218391,
+    "recall_outer_race": 0.896551724137931,
+    "recall_ball": 0.9137931034482759,
+    "faults_called_normal": 0.0,
+    "normals_called_faulty": 0.0
+  }
+}

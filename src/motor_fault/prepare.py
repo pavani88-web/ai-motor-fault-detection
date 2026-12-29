@@ -26,7 +26,7 @@ def load_signal(path: Path, variable: str) -> np.ndarray:
 
 def load_rpm(path: Path, variable: str) -> float | None:
     """Read the shaft speed stored with a signal, or None if the file has none."""
-    rpm_name = variable.replace("_DE_time", "RPM")
+    rpm_name = variable.split("_")[0] + "RPM"
     contents = loadmat(path, variable_names=[rpm_name])
     return float(contents[rpm_name].item()) if rpm_name in contents else None
 

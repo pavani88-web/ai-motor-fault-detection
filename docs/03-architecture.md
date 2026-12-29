@@ -1,6 +1,6 @@
 # System architecture
 
-Stages 1 and 2 are built. The rest is the plan.
+Stages 1 to 4b are built. The rest is the plan.
 
 ```mermaid
 flowchart TD
@@ -27,17 +27,18 @@ flowchart TD
 | Database | `src/motor_fault/database.py` | Create and query SQLite tables | 2 (built) |
 | Preparation | `src/motor_fault/prepare.py` | Load, resample and cut windows | 2 (built) |
 | Splits | `src/motor_fault/splits.py` | Hold out one fault size at a time | 2 (built) |
-| Signal processing | `src/motor_fault/spectra.py` | Filters, FFT, envelope spectrum | 3 |
-| Features | `src/motor_fault/features.py` | Turn a window into a row of numbers | 3 |
-| Training | `src/motor_fault/train.py` | Baselines, models, grouped evaluation | 4 |
+| Signal processing | `src/motor_fault/spectra.py` | Filters, FFT, envelope spectrum | 3 (built) |
+| Features | `src/motor_fault/features.py` | Turn a window into a row of numbers | 3 (built) |
+| Training | `src/motor_fault/train.py` | Baselines, models, grouped evaluation | 4 (built) |
+| Pattern features | `src/motor_fault/patterns.py` | Impact timing only, ignoring loudness | 4b (built) |
 | Dashboard | `app/dashboard.py` | Plotly charts in Streamlit | 5 |
-| Validation | `matlab/` | Independent check of the spectra | 3 (optional) |
+| Validation | `matlab/` | Independent check of the spectra | 3 (built, optional) |
 
 Each part does one job and passes its output to the next, so each can be tested alone.
 
 ## Database tables
 
-`recordings` and `windows` exist now. The other three are planned.
+The build scripts create all five.
 
 | Table | One row is | Main columns |
 |---|---|---|
@@ -49,7 +50,7 @@ Each part does one job and passes its output to the next, so each can be tested 
 
 Raw signals stay in the `.mat` files. The database stores where each window starts, which keeps it small.
 
-## Planned features
+## Features
 
 | Group | Examples | What they respond to |
 |---|---|---|
@@ -71,9 +72,9 @@ Instead, one whole fault size is held out each time:
 | 2 | 0.007 and 0.021 inch | 0.014 inch |
 | 3 | 0.007 and 0.014 inch | 0.021 inch |
 
-**A limit that cannot be fixed with this dataset:** all normal recordings come from one set of healthy bearings. The normal class can never be tested on an unseen healthy bearing. Normal results will be reported separately with that warning, and criterion A7 uses only the three fault types.
+**A limit that cannot be fixed with this dataset:** all normal recordings come from one set of healthy bearings. The normal class can never be tested on an unseen healthy bearing. Normal results are reported separately with that warning, and criterion A7 uses only the three fault types.
 
-The shuffled score will also be calculated and shown next to the honest one, to demonstrate how much leakage inflates it.
+The shuffled score is also calculated and shown next to the honest one. [Stage 4 explained](10-stage-4-explained.md) shows how much leakage inflates it.
 
 ## Folders
 
