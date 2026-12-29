@@ -1,0 +1,17 @@
+# Design choices in one place. Later stages read these values instead of
+# repeating numbers inside the code.
+
+signal:
+  sensor: DE                   # drive-end accelerometer
+  target_rate_hz: 12000        # all recordings are compared at this rate
+  window_samples: 4096         # 0.341 s, about 10 shaft turns at 1797 rpm
+
+bearing:                       # drive end, 6205-2RS JEM SKF (CWRU bearing information page)
+  ball_diameter_in: 0.3126
+  pitch_diameter_in: 1.537
+  ball_count: 9                # not listed by CWRU; checked in tests/test_bearing.py
+  contact_angle_deg: 0.0       # not listed by CWRU; checked in tests/test_bearing.py
+
+evaluation:
+  group_by: fault_diameter_in  # a fault size is never in both training and test data
+  random_seed: 42

@@ -1,0 +1,7 @@
+# Everything in requirements.txt, plus the tools used while developing.
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+# Installs this project itself in editable mode, so "import motor_fault" works.
+-e .

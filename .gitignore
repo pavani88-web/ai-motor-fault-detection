@@ -1,0 +1,38 @@
+# Virtual environment (rebuilt from requirements files, never committed)
+.venv/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# CWRU data: downloaded from the source, never redistributed here
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.mat
+
+# Generated databases and trained models
+*.db
+*.sqlite
+models/*
+!models/.gitkeep
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+
+# Editor and operating system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
