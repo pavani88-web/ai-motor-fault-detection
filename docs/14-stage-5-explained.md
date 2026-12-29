@@ -46,7 +46,7 @@ The first model learned how CWRU's one healthy bearing set vibrates, mostly how 
 | ID | Result |
 |---|---|
 | A1 Defect frequencies within 0.1% | Passed |
-| A2 Setup and tests on Windows | Passed on Pavani's computer at Stage 4b (72 tests). Stage 5 still has to be run there |
+| A2 Setup and tests on Windows | Passed on Pavani's computer (80 tests) |
 | A3 Recordings downloaded | Passed, 40 of 40 |
 | A4 No shared fault sizes | Passed |
 | A5 Peaks within one frequency bin | Passed |
@@ -54,7 +54,7 @@ The first model learned how CWRU's one healthy bearing set vibrates, mostly how 
 | A7 Main model beats the baseline by 0.10 | **Missed**, 0.06 below it |
 | A8 Every class and fold reported | Passed |
 | A9 Two identical runs | Passed |
-| A10 95% of windows under 100 ms | Not yet measured on Pavani's computer. Run `python scripts/measure_speed.py` |
+| A10 95% of windows under 100 ms | Passed on Pavani's computer, 95% under 50 ms |
 | A11 Tests pass, 80% coverage | Passed, 100% of `src` lines |
 
 ## Questions an interviewer may ask
@@ -67,10 +67,3 @@ No. It would raise an alarm on healthy machines. I would first add a healthy bas
 
 **What part would you keep?**
 The physics-based fault naming. It works from bearing geometry and speed, and it was the only part that partly carried over to a different machine.
-
-## Decisions to add to your log
-
-```text
-| 15 | Show both models together in the dashboard, with a warning | It demonstrates the method, but it failed on a different machine | Proposed |
-| 16 | Stop improving here and report the limits | Another change would need another unused dataset for a fair test | Proposed |
-```

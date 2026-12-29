@@ -71,10 +71,3 @@ Impacts line up many frequencies at the same moment. That alignment is stored in
 
 **When does whitening fail?**
 A test on made-up signals showed that perfectly even impacts with noise become hard to see, because whitening also lifts the noise between their frequencies. Real balls slip by about 1%, which spreads the energy and avoids this.
-
-## Decisions to add to your log
-
-```text
-| 13 | Improve the classifier once before building the dashboard | Shows how a failure was diagnosed and fixed. Claude made this call, not Pavani | Open: Pavani to confirm or change |
-| 14 | Use whitened, timing-only features for naming fault types | Best of eight combinations on drive-end data, then tested once on fan-end data | Proposed |
-```

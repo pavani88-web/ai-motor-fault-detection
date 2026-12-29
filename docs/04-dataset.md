@@ -39,7 +39,7 @@ The other 24 are marked **extra**, for later experiments:
 
 1. **Different sampling rates.** The chosen fault files were sampled at 12,000 samples per second. Published studies identify the normal files as 48,000. Without a correction, a model could recognize "normal" by the sampling rate instead of by the bearing's condition. The shaft-speed peak in the data [confirms this](08-stage-2-explained.md). The normal files are resampled to 12,000 with an anti-aliasing filter.
 2. **Few bearings.** There are many samples but only one bearing for each fault type and size. See the test plan in [System architecture](03-architecture.md).
-3. **Imperfect files.** Smith and Randall report clipping in files 236 and 237, both in the primary set. They are marked in the manifest, and results will be compared with and without them.
+3. **Imperfect files.** Smith and Randall report clipping in files 236 and 237, both in the primary set. They are marked in the manifest, and [Stage 4](10-stage-4-explained.md) compares results with and without them.
 4. **Confusing contents.** File 99 also holds a copy of file 98, and the 0.028 inch files use signal names that do not match their file numbers. The `signal_variable` column in the manifest gives the exact name to load.
 
 ## Usage conditions

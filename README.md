@@ -18,7 +18,13 @@ This project classifies motor bearing condition from vibration signals: normal, 
 
 **What does not:** telling healthy from faulty does not carry over to a different machine. In the dashboard two models work together, and that pair called 578 of 580 healthy windows faulty in test 3. This system is not ready to monitor real equipment. A healthy baseline for each machine is the likely next step.
 
-Tests 2 and 3 followed plans written before the data was opened ([plan 2](docs/11-improvement-plan.md), [plan 3](docs/13-ottawa-plan.md)). Targets that were missed are reported as missed.
+**Targets:**
+
+- **Test 1: missed.** The main model had to beat the RMS rule by 0.10 and scored 0.06 below it.
+- **Test 2: passed,** but the target set no limit on false alarms, which was a mistake.
+- **Test 3: missed.** The two models together named faults well enough but called almost every healthy window faulty.
+
+Tests 2 and 3 followed plans written before the data was opened ([plan 2](docs/11-improvement-plan.md), [plan 3](docs/13-ottawa-plan.md)).
 
 ### Why these scores are lower than many others
 
@@ -71,7 +77,9 @@ It does not detect electrical winding faults or estimate remaining useful life. 
 | [Dataset](docs/04-dataset.md) | [Stage 4b: improvement](docs/12-stage-4b-explained.md) |
 | [Roadmap](docs/06-roadmap.md) | [Stage 5: dashboard and final test](docs/14-stage-5-explained.md) |
 
-The [decision log](docs/07-decision-log.md) records the design choices and the use of AI assistance.
+## Use of AI assistance
+
+Claude, an AI assistant, wrote the code, tests and documents in this repository at Pavani Chamakura's request, and ran the experiments. Pavani set the goals and requirements, and set up and ran the project on Windows. The [decision log](docs/07-decision-log.md) lists each design choice and whether Pavani has accepted it.
 
 ## Data and license
 

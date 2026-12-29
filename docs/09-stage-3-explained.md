@@ -71,17 +71,6 @@ Yes. Three times the outer race frequency (322 Hz) is almost the same as twice t
 **How do you know the code is right?**
 Tests use made-up signals with known answers, such as 3,000 Hz ringing repeated 107.4 times per second. A separate script written for MATLAB gives the same peaks for a real window. See [its README](../matlab/README.md) for what has been run.
 
-## Decisions to add to your log
-
-An update never replaces `07-decision-log.md`, because it holds your own notes. Copy these rows into its table if you agree, or change them:
-
-```text
-| 9 | Envelope band of 2,000 to 5,000 Hz, fixed before training | Impacts ring there, and it avoids the resampling filter's edge | Proposed |
-| 10 | Require all three harmonics, averaged on a log scale | One shared peak cannot look like the wrong fault | Proposed |
-```
-
-In the log's last section, also change "Stage 1 and Stage 2" to "Stage 1, 2 and 3", because Claude wrote this stage as well.
-
 ## Try it yourself
 
 Undo each change afterwards with `git restore` followed by the file name, such as `git restore src/motor_fault/features.py`.

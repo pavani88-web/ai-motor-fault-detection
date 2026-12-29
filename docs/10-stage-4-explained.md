@@ -69,15 +69,6 @@ After seeing the scores, one simple rule was tried by hand on the faulty windows
 
 This rule was tried after the results were known, and it was not asked to recognize normal bearings. It is an idea to test on new data, not a result.
 
-## Decisions to add to your log
-
-```text
-| 11 | Random forest is the main model, with settings fixed before training | Choosing the winner afterwards would inflate the score | Proposed |
-| 12 | Report A7 as missed and keep the target | Changing a target after seeing the result makes it meaningless | Proposed |
-```
-
-In the log's last section, change the stages Claude wrote to "Stage 1 to 4".
-
 ## Try it yourself
 
 1. In `src/motor_fault/train.py`, set the tree's `max_depth` to 1 and run `scripts/train_model.py` again. Predict the change first. Then undo it with `git restore src/motor_fault/train.py reports/metrics.json`.

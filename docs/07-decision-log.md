@@ -12,7 +12,15 @@ This records why the project is built the way it is. "Proposed" means Pavani has
 | 6 | MIT License for the code | Short, common, and lets employers read and run the code | Proposed |
 | 7 | Hold out normal recordings by motor load: 0 hp, 1 hp, then 2 and 3 hp | Only one healthy bearing set exists, so this is the strongest split available for normal | Proposed |
 | 8 | Use CWRU's published speed where a file has none | The shaft peaks in files 98 and 99 agree with it | Proposed |
+| 9 | Envelope band of 2,000 to 5,000 Hz, fixed before training | Impacts ring there, and it avoids the resampling filter's edge | Proposed |
+| 10 | Require all three harmonics, averaged on a log scale | One shared peak cannot look like the wrong fault | Proposed |
+| 11 | Random forest is the main model, with settings fixed before training | Choosing the winner afterwards would inflate the score | Proposed |
+| 12 | Report A7 as missed and keep the target | Changing a target after seeing the result makes it meaningless | Proposed |
+| 13 | Improve the classifier once before building the dashboard | Shows how a failure was diagnosed and fixed. Claude made this call, not Pavani | Open: Pavani to confirm or change |
+| 14 | Use whitened, timing-only features for naming fault types | Best of eight combinations on drive-end data, then tested once on fan-end data | Proposed |
+| 15 | Show both models together in the dashboard, with a warning | It demonstrates the method, but it failed on a different machine | Proposed |
+| 16 | Stop improving here and report the limits | Another change would need another unused dataset for a fair test | Proposed |
 
 ## Use of AI assistance
 
-Claude, an AI assistant, wrote the Stage 1 and Stage 2 documents, code and tests at Pavani's request, and ran them on the CWRU data. Update this section as you write, change and test code yourself, so that it stays accurate.
+Claude, an AI assistant, wrote the code, tests and documents for Stages 1 to 5 at Pavani's request, and ran the experiments. Pavani set the goals and requirements, and set up and ran the project on Windows. Claude also made decision 13 before Pavani had reviewed it.
