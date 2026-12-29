@@ -1,6 +1,6 @@
 # System architecture
 
-Stages 1 to 4b are built. The rest is the plan.
+All stages are built. The final result is in [Stage 5 explained](14-stage-5-explained.md).
 
 ```mermaid
 flowchart TD
@@ -20,7 +20,7 @@ flowchart TD
 
 ## Parts
 
-| Part | Planned file | Job | Stage |
+| Part | File | Job | Stage |
 |---|---|---|---|
 | Defect frequencies | `src/motor_fault/bearing.py` | Calculate where fault peaks should appear | 1 (built) |
 | Download | `src/motor_fault/download.py` | Fetch and verify CWRU files | 2 (built) |
@@ -31,7 +31,8 @@ flowchart TD
 | Features | `src/motor_fault/features.py` | Turn a window into a row of numbers | 3 (built) |
 | Training | `src/motor_fault/train.py` | Baselines, models, grouped evaluation | 4 (built) |
 | Pattern features | `src/motor_fault/patterns.py` | Impact timing only, ignoring loudness | 4b (built) |
-| Dashboard | `app/dashboard.py` | Plotly charts in Streamlit | 5 |
+| Pairing | `src/motor_fault/pairing.py` | One model finds a fault, the other names it | 5 (built) |
+| Dashboard | `app/dashboard.py` | Plotly charts in Streamlit | 5 (built) |
 | Validation | `matlab/` | Independent check of the spectra | 3 (built, optional) |
 
 Each part does one job and passes its output to the next, so each can be tested alone.
@@ -81,7 +82,7 @@ The shuffled score is also calculated and shown next to the honest one. [Stage 4
 ```text
 ai-motor-fault-detection/
 ├── .github/workflows/ci.yml   Tests that GitHub will run after each push
-├── app/                       Streamlit dashboard (Stage 5)
+├── app/                       Streamlit dashboard
 ├── config/project.yaml        Settings in one place
 ├── data/
 │   ├── manifest.csv           List of recordings to use

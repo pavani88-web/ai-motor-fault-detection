@@ -5,6 +5,9 @@ from pathlib import Path
 
 import requests
 
+# Mendeley Data refuses programs that do not give their own name.
+PROGRAM_NAME = "motor-fault-project"
+
 
 def sha256_of(path: Path) -> str:
     """Return a file's SHA-256 fingerprint. Changing one byte changes it completely."""
@@ -20,7 +23,7 @@ def download_recording(url: str, sha256: str, destination: Path) -> bool:
         return False
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    response = requests.get(url, timeout=60)
+    response = requests.get(url, headers={"User-Agent": PROGRAM_NAME}, timeout=60)
     response.raise_for_status()
 
     # Write to a temporary name first, so a bad file never takes the real name.

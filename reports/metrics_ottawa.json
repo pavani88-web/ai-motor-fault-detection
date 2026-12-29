@@ -1,0 +1,434 @@
+{
+  "most_common": {
+    "faulty": {
+      "macro_f1": 0.16666666666666666,
+      "f1_inner_race": 0.5,
+      "f1_outer_race": 0.0,
+      "f1_ball": 0.0,
+      "recall_inner_race": 1.0,
+      "recall_outer_race": 0.0,
+      "recall_ball": 0.0,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 1.0,
+      "counts": {
+        "normal": {
+          "normal": 0,
+          "inner_race": 580,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        }
+      }
+    },
+    "developing": {
+      "macro_f1": 0.16666666666666666,
+      "f1_inner_race": 0.5,
+      "f1_outer_race": 0.0,
+      "f1_ball": 0.0,
+      "recall_inner_race": 1.0,
+      "recall_outer_race": 0.0,
+      "recall_ball": 0.0,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 1.0,
+      "counts": {
+        "normal": {
+          "normal": 0,
+          "inner_race": 580,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 145,
+          "outer_race": 0,
+          "ball": 0
+        }
+      }
+    },
+    "recordings_correct": {
+      "developing ball": "0 of 5",
+      "developing inner_race": "5 of 5",
+      "developing outer_race": "0 of 5",
+      "faulty ball": "0 of 5",
+      "faulty inner_race": "5 of 5",
+      "faulty outer_race": "0 of 5",
+      "healthy normal": "0 of 20"
+    }
+  },
+  "rms_only": {
+    "faulty": {
+      "macro_f1": 0.16666666666666666,
+      "f1_inner_race": 0.0,
+      "f1_outer_race": 0.5,
+      "f1_ball": 0.0,
+      "recall_inner_race": 0.0,
+      "recall_outer_race": 1.0,
+      "recall_ball": 0.0,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 1.0,
+      "counts": {
+        "normal": {
+          "normal": 0,
+          "inner_race": 357,
+          "outer_race": 217,
+          "ball": 6
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        }
+      }
+    },
+    "developing": {
+      "macro_f1": 0.16666666666666666,
+      "f1_inner_race": 0.0,
+      "f1_outer_race": 0.5,
+      "f1_ball": 0.0,
+      "recall_inner_race": 0.0,
+      "recall_outer_race": 1.0,
+      "recall_ball": 0.0,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 1.0,
+      "counts": {
+        "normal": {
+          "normal": 0,
+          "inner_race": 357,
+          "outer_race": 217,
+          "ball": 6
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 145,
+          "ball": 0
+        }
+      }
+    },
+    "recordings_correct": {
+      "developing ball": "0 of 5",
+      "developing inner_race": "0 of 5",
+      "developing outer_race": "5 of 5",
+      "faulty ball": "0 of 5",
+      "faulty inner_race": "0 of 5",
+      "faulty outer_race": "5 of 5",
+      "healthy normal": "0 of 20"
+    }
+  },
+  "first_forest": {
+    "faulty": {
+      "macro_f1": 0.46220057050555036,
+      "f1_inner_race": 0.26666666666666666,
+      "f1_outer_race": 0.5491803278688525,
+      "f1_ball": 0.5707547169811321,
+      "recall_inner_race": 0.1793103448275862,
+      "recall_outer_race": 0.46206896551724136,
+      "recall_ball": 0.8344827586206897,
+      "faults_called_normal": 0.016091954022988506,
+      "normals_called_faulty": 0.996551724137931,
+      "counts": {
+        "normal": {
+          "normal": 2,
+          "inner_race": 5,
+          "outer_race": 0,
+          "ball": 573
+        },
+        "inner_race": {
+          "normal": 7,
+          "inner_race": 26,
+          "outer_race": 32,
+          "ball": 80
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 67,
+          "ball": 78
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 24,
+          "outer_race": 0,
+          "ball": 121
+        }
+      }
+    },
+    "developing": {
+      "macro_f1": 0.4172491929030296,
+      "f1_inner_race": 0.19689119170984457,
+      "f1_outer_race": 0.5224489795918368,
+      "f1_ball": 0.5324074074074074,
+      "recall_inner_race": 0.1310344827586207,
+      "recall_outer_race": 0.4413793103448276,
+      "recall_ball": 0.7931034482758621,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 0.996551724137931,
+      "counts": {
+        "normal": {
+          "normal": 2,
+          "inner_race": 5,
+          "outer_race": 0,
+          "ball": 573
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 19,
+          "outer_race": 35,
+          "ball": 91
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 64,
+          "ball": 81
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 29,
+          "outer_race": 1,
+          "ball": 115
+        }
+      }
+    },
+    "recordings_correct": {
+      "developing ball": "4 of 5",
+      "developing inner_race": "1 of 5",
+      "developing outer_race": "2 of 5",
+      "faulty ball": "5 of 5",
+      "faulty inner_race": "1 of 5",
+      "faulty outer_race": "2 of 5",
+      "healthy normal": "0 of 20"
+    }
+  },
+  "improved_forest": {
+    "faulty": {
+      "macro_f1": 0.7219765921862793,
+      "f1_inner_race": 0.7933884297520661,
+      "f1_outer_race": 0.654275092936803,
+      "f1_ball": 0.718266253869969,
+      "recall_inner_race": 0.6620689655172414,
+      "recall_outer_race": 0.6068965517241379,
+      "recall_ball": 0.8,
+      "faults_called_normal": 0.08275862068965517,
+      "normals_called_faulty": 0.85,
+      "counts": {
+        "normal": {
+          "normal": 87,
+          "inner_race": 44,
+          "outer_race": 31,
+          "ball": 418
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 96,
+          "outer_race": 29,
+          "ball": 20
+        },
+        "outer_race": {
+          "normal": 15,
+          "inner_race": 0,
+          "outer_race": 88,
+          "ball": 42
+        },
+        "ball": {
+          "normal": 21,
+          "inner_race": 1,
+          "outer_race": 7,
+          "ball": 116
+        }
+      }
+    },
+    "developing": {
+      "macro_f1": 0.7413847038505227,
+      "f1_inner_race": 0.8446215139442231,
+      "f1_outer_race": 0.6844106463878327,
+      "f1_ball": 0.6951219512195121,
+      "recall_inner_race": 0.7310344827586207,
+      "recall_outer_race": 0.6206896551724138,
+      "recall_ball": 0.7862068965517242,
+      "faults_called_normal": 0.06436781609195402,
+      "normals_called_faulty": 0.85,
+      "counts": {
+        "normal": {
+          "normal": 87,
+          "inner_race": 44,
+          "outer_race": 31,
+          "ball": 418
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 106,
+          "outer_race": 22,
+          "ball": 17
+        },
+        "outer_race": {
+          "normal": 3,
+          "inner_race": 0,
+          "outer_race": 90,
+          "ball": 52
+        },
+        "ball": {
+          "normal": 25,
+          "inner_race": 0,
+          "outer_race": 6,
+          "ball": 114
+        }
+      }
+    },
+    "recordings_correct": {
+      "developing ball": "5 of 5",
+      "developing inner_race": "4 of 5",
+      "developing outer_race": "3 of 5",
+      "faulty ball": "5 of 5",
+      "faulty inner_race": "4 of 5",
+      "faulty outer_race": "3 of 5",
+      "healthy normal": "0 of 20"
+    }
+  },
+  "pair": {
+    "faulty": {
+      "macro_f1": 0.7175316299636715,
+      "f1_inner_race": 0.7574468085106383,
+      "f1_outer_race": 0.6472727272727272,
+      "f1_ball": 0.7478753541076487,
+      "recall_inner_race": 0.6137931034482759,
+      "recall_outer_race": 0.6137931034482759,
+      "recall_ball": 0.9103448275862069,
+      "faults_called_normal": 0.016091954022988506,
+      "normals_called_faulty": 0.996551724137931,
+      "counts": {
+        "normal": {
+          "normal": 2,
+          "inner_race": 44,
+          "outer_race": 53,
+          "ball": 481
+        },
+        "inner_race": {
+          "normal": 7,
+          "inner_race": 89,
+          "outer_race": 29,
+          "ball": 20
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 89,
+          "ball": 56
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 1,
+          "outer_race": 12,
+          "ball": 132
+        }
+      }
+    },
+    "developing": {
+      "macro_f1": 0.7599320228405876,
+      "f1_inner_race": 0.8446215139442231,
+      "f1_outer_race": 0.6716417910447762,
+      "f1_ball": 0.7635327635327636,
+      "recall_inner_race": 0.7310344827586207,
+      "recall_outer_race": 0.6206896551724138,
+      "recall_ball": 0.9241379310344827,
+      "faults_called_normal": 0.0,
+      "normals_called_faulty": 0.996551724137931,
+      "counts": {
+        "normal": {
+          "normal": 2,
+          "inner_race": 44,
+          "outer_race": 53,
+          "ball": 481
+        },
+        "inner_race": {
+          "normal": 0,
+          "inner_race": 106,
+          "outer_race": 22,
+          "ball": 17
+        },
+        "outer_race": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 90,
+          "ball": 55
+        },
+        "ball": {
+          "normal": 0,
+          "inner_race": 0,
+          "outer_race": 11,
+          "ball": 134
+        }
+      }
+    },
+    "recordings_correct": {
+      "developing ball": "5 of 5",
+      "developing inner_race": "4 of 5",
+      "developing outer_race": "3 of 5",
+      "faulty ball": "5 of 5",
+      "faulty inner_race": "3 of 5",
+      "faulty outer_race": "3 of 5",
+      "healthy normal": "0 of 20"
+    }
+  },
+  "target": {
+    "margin_over_best_baseline": 0.5508649632970049,
+    "names_faults": true,
+    "few_false_alarms": false,
+    "few_missed_faults": true,
+    "passed": false
+  }
+}

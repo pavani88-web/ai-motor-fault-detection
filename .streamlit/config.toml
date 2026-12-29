@@ -1,0 +1,9 @@
+[theme]
+base = "light"
+primaryColor = "#257de0"
+
+[server]
+address = "localhost"  # only this computer can open the dashboard
+
+[browser]
+gatherUsageStats = false

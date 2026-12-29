@@ -24,7 +24,7 @@ def serve(monkeypatch):
     calls = []
 
     def start(content):
-        def fake_get(url, timeout):
+        def fake_get(url, headers, timeout):
             calls.append(url)
             return FakeResponse(content)
 

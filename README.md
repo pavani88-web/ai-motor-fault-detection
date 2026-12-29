@@ -1,66 +1,44 @@
 # AI-Powered Motor Fault Detection and Predictive Maintenance System
 
-This project classifies the condition of motor bearings from vibration signals: normal, inner race fault, outer race fault or ball fault. It uses the public [Case Western Reserve University (CWRU) bearing data](https://engineering.case.edu/bearingdatacenter).
+[![CI](https://github.com/pavani88-web/ai-motor-fault-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/pavani88-web/ai-motor-fault-detection/actions/workflows/ci.yml)
 
-> **Status: Stage 4, evaluation.** The first classifier missed its target. An improved one names fault types well on new bearings but raises too many false alarms. The dashboard is not built yet. This table is updated only when a stage has been tested.
+This project classifies motor bearing condition from vibration signals: normal, inner race fault, outer race fault or ball fault. It combines bearing physics, signal processing and machine learning, and tests the result on bearings and a machine the models never saw.
 
-| Stage | Contents | Status |
-|---|---|---|
-| 1 | Design, environment, bearing defect-frequency calculator | Built |
-| 2 | Data download, checks, SQLite database, signal windows | Built |
-| 3 | FFT, envelope analysis, features, MATLAB comparison | Built (compared in GNU Octave, not yet in MATLAB) |
-| 4 | Model training and evaluation on unseen fault sizes | Built (target missed) |
-| 4b | One improvement, tested on fan-end bearings | Built (target passed, high false alarm rate) |
-| 5 | Streamlit dashboard and final report | Planned |
+![Dashboard showing an outer race fault](reports/figures/dashboard.png)
 
 ## Results
 
-| Test | First random forest | Improved forest | Simple RMS rule |
+| Test | Best model for naming faults | Naming the fault (macro F1, 1 is perfect) | Healthy windows called faulty |
 |---|---|---|---|
-| Drive end, unseen fault sizes (macro F1) | 0.54 | 0.67, used for choosing | 0.59 |
-| Fan end, new bearings (macro F1) | 0.66 | **0.90** | 0.47 |
-| Fan end, normal windows called faulty | 0% | **73%** | 1% |
+| 1. Unseen fault sizes, same bearing position | Simple RMS rule | 0.59 (main model: 0.54) | 0% |
+| 2. New bearings, same laboratory | Improved model | **0.90** | 73% |
+| 3. Different machine and laboratory | Improved model | **0.72** | 85% |
 
-Macro F1 covers the three fault types, and 1 is perfect. The improved model uses only the timing of impacts and ignores loudness. It names faults well on bearings it has never seen, but it is not usable alone because it mistakes most healthy windows for faults. [Stage 4b explained](docs/12-stage-4b-explained.md) covers the plan, the test and the limits.
+**What works:** features based on impact timing name the fault type well on new bearings, and partly on a different machine.
 
-![Fan-end test results](reports/figures/fan_end_test.png)
+**What does not:** telling healthy from faulty does not carry over to a different machine. In the dashboard two models work together, and that pair called 578 of 580 healthy windows faulty in test 3. This system is not ready to monitor real equipment. A healthy baseline for each machine is the likely next step.
 
-### The first model, and why shuffled tests mislead
+Tests 2 and 3 followed plans written before the data was opened ([plan 2](docs/11-improvement-plan.md), [plan 3](docs/13-ottawa-plan.md)). Targets that were missed are reported as missed.
+
+### Why these scores are lower than many others
 
 ![Honest and leaky scores for each model](reports/figures/honest_vs_shuffled.png)
 
-Tested on fault sizes it never trained on, the random forest scores a macro F1 of **0.54** over the three fault types. A simple rule based only on vibration level scores **0.59**, so the main model missed its target of beating that rule by 0.10.
+A common shortcut shuffles short pieces of the same recordings into both training and test data. The main model scores 1.00 that way and 0.54 on fault sizes it has not seen.
 
-With shuffled windows, a common shortcut, the same model scores 1.00. That number is misleading, because near-copies of the test data are in the training data. [Stage 4 explained](docs/10-stage-4-explained.md) shows where the model fails and why.
+## How it works
 
-The numbers come from [`reports/metrics.json`](reports/metrics.json) and [`reports/metrics_fan_end.json`](reports/metrics_fan_end.json), which the scripts create.
+1. **Download and check** recordings, then convert them to one sampling rate.
+2. **Calculate** the frequency each bearing fault should produce, from bearing geometry and shaft speed.
+3. **Extract** envelope-spectrum features that show impacts at those frequencies.
+4. **Classify** with random forests, stored alongside features and predictions in SQLite.
+5. **Show** signals, spectra and predictions in a Streamlit dashboard.
 
-## What the signals show
+![Envelope spectra of a normal bearing and three faults](reports/figures/envelope_by_class.png)
 
-![Envelope spectra of a normal bearing and three faults at 0 hp](reports/figures/envelope_by_class.png)
+Built with Python, NumPy, pandas, SciPy, scikit-learn, Matplotlib, Plotly, Streamlit, SQLite, pytest and GitHub Actions.
 
-Inner and outer race faults of 0.007 inch peak where bearing geometry predicts. The ball fault does not, [Stage 3 explained](docs/09-stage-3-explained.md) covers all fault sizes.
-
-## What it does not do
-
-It does not detect electrical winding faults, estimate remaining useful life, or cover other failure modes. The CWRU data contains laboratory vibration recordings with machined faults, so results will not show how the system performs on a motor in a plant.
-
-## Documents
-
-1. [Engineering background](docs/01-engineering-background.md)
-2. [Requirements and acceptance criteria](docs/02-requirements.md)
-3. [System architecture](docs/03-architecture.md)
-4. [Dataset](docs/04-dataset.md)
-5. [Windows setup, step by step](docs/05-windows-setup.md)
-6. [Four-week roadmap](docs/06-roadmap.md)
-7. [Decision log](docs/07-decision-log.md)
-8. [Stage 2 explained](docs/08-stage-2-explained.md)
-9. [Stage 3 explained](docs/09-stage-3-explained.md)
-10. [Stage 4 explained](docs/10-stage-4-explained.md)
-11. [Improvement plan](docs/11-improvement-plan.md)
-12. [Stage 4b explained](docs/12-stage-4b-explained.md)
-
-## Quick start on Windows
+## Run it on Windows
 
 Needs Python 3.14 and Git. The [setup guide](docs/05-windows-setup.md) explains each command.
 
@@ -68,17 +46,36 @@ Needs Python 3.14 and Git. The [setup guide](docs/05-windows-setup.md) explains 
 py -V:3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
-python scripts/check_environment.py
 python scripts/build_dataset.py
 python scripts/build_features.py
-python scripts/plot_spectra.py
 python scripts/train_model.py
-python scripts/plot_results.py
 python scripts/evaluate_fan_end.py
-python scripts/plot_fan_end.py
+python scripts/train_pair.py
 pytest
+streamlit run app/dashboard.py
 ```
 
-## License
+`python scripts/evaluate_ottawa.py` repeats the third test. It downloads about 230 MB.
 
-The code uses the [MIT License](LICENSE). The CWRU data is not included and is not covered by that license.
+## Limits
+
+It does not detect electrical winding faults or estimate remaining useful life. The CWRU faults were machined in a laboratory, and CWRU has only one set of healthy bearings. Do not use this to decide whether a machine is safe to run.
+
+## Documents
+
+| Design | Explained stage by stage |
+|---|---|
+| [Engineering background](docs/01-engineering-background.md) | [Stage 2: data](docs/08-stage-2-explained.md) |
+| [Requirements](docs/02-requirements.md) | [Stage 3: signal processing](docs/09-stage-3-explained.md) |
+| [Architecture](docs/03-architecture.md) | [Stage 4: first model](docs/10-stage-4-explained.md) |
+| [Dataset](docs/04-dataset.md) | [Stage 4b: improvement](docs/12-stage-4b-explained.md) |
+| [Roadmap](docs/06-roadmap.md) | [Stage 5: dashboard and final test](docs/14-stage-5-explained.md) |
+
+The [decision log](docs/07-decision-log.md) records the design choices and the use of AI assistance.
+
+## Data and license
+
+- Case Western Reserve University [Bearing Data Center](https://engineering.case.edu/bearingdatacenter). Not included here, and downloaded from the source.
+- Sehri and Dumond (2023), University of Ottawa Rolling-element Dataset (UORED-VAFCLS), [doi:10.17632/y2px5tg92h.5](https://doi.org/10.17632/y2px5tg92h.5), CC BY 4.0. Not included here, and downloaded from the source.
+
+The code uses the [MIT License](LICENSE).

@@ -119,7 +119,7 @@ pytest
 
 The first command checks your computer. The second runs the project's tests, which compare the bearing calculations with CWRU's published values.
 
-**You should see** `Ready.` from the first command and `66 passed, 6 skipped` from the second. The skipped tests need the data from Step 8.
+**You should see** `Ready.` from the first command and `72 passed, 8 skipped` from the second. The skipped tests need the data from Step 8.
 
 **If you see "An Application Control policy has blocked this file":** Windows did not recognize a newly installed file. Wait a minute and run the same command again. This cleared the block when it happened on this project. It can appear again the first time another package is used, such as scikit-learn in Stage 4. Leave Windows protection switched on.
 
@@ -132,7 +132,7 @@ pytest
 
 The first command downloads 40 recordings from CWRU and builds the database. How long it takes depends on your internet connection. If it stops, run it again and it continues with the files that are missing.
 
-**You should see** a small table with 101 normal windows, then `72 passed` from `pytest`.
+**You should see** a small table with 101 normal windows, then `78 passed, 2 skipped` from `pytest`.
 
 Now calculate the features and draw the charts:
 
@@ -161,6 +161,16 @@ python scripts/plot_fan_end.py
 ```
 
 **You should see** `Target passed`. Read [Stage 4b explained](12-stage-4b-explained.md) before quoting the score, because the model also raises many false alarms.
+
+Train the models for the dashboard, then open it:
+
+```powershell
+python scripts/train_pair.py
+pytest
+streamlit run app/dashboard.py
+```
+
+**You should see** `80 passed`, and then the dashboard in your browser. If the terminal asks for an email address, leave it empty and press Enter. Press Ctrl+C in the terminal to stop the dashboard.
 
 ## Step 9. Start tracking with Git
 

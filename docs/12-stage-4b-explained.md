@@ -56,7 +56,7 @@ Reasons to stay careful:
 
 The two models have opposite strengths. The first forest can decide **whether** there is a fault, and the improved one can say **which** fault. Tried afterwards on the fan-end data, this pair scored a macro F1 of 0.91 with no false alarms.
 
-This idea came after seeing the results, so it is **not a test result** and must not be quoted as one. The first forest may also be recognizing the normal recordings by how they were recorded. A fair test needs new data. `scripts/explore_fan_end.py` makes these checks.
+This idea came after seeing the results, so it is **not a test result** and must not be quoted as one. The first forest may also be recognizing the normal recordings by how they were recorded. A fair test needs new data. `scripts/explore_fan_end.py` makes these checks. [Stage 5](14-stage-5-explained.md) ran that fair test on a different machine, and the pair missed its target.
 
 ## Questions an interviewer may ask
 

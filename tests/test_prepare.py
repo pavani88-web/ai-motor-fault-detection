@@ -48,11 +48,17 @@ def test_resampling_keeps_low_and_removes_high_frequencies():
     assert np.abs(high[middle]).max() < 0.01
 
 
-def test_resampling_leaves_matching_rate_alone_and_rejects_others():
+def test_resampling_leaves_matching_rate_alone_and_rejects_lower_rates():
     signal = tone(100, 12_000)
     assert to_target_rate(signal, 12_000, 12_000) is signal
     with pytest.raises(ValueError):
-        to_target_rate(signal, 44_100, 12_000)
+        to_target_rate(signal, 8_000, 12_000)
+
+
+def test_resampling_from_42_khz_keeps_the_signal():
+    result = to_target_rate(tone(100, 42_000), 42_000, 12_000)
+    middle = slice(500, -500)
+    np.testing.assert_allclose(result[middle], tone(100, 12_000)[middle], atol=0.01)
 
 
 def test_windows_do_not_overlap_and_drop_the_remainder():

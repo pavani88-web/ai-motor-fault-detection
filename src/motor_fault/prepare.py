@@ -1,5 +1,6 @@
 """Load recordings, convert them to one sampling rate and cut them into windows."""
 
+from math import gcd
 from pathlib import Path
 
 import numpy as np
@@ -35,9 +36,10 @@ def to_target_rate(signal: np.ndarray, rate_hz: int, target_hz: int) -> np.ndarr
     """Reduce the sampling rate, filtering first so high frequencies cannot alias."""
     if rate_hz == target_hz:
         return signal
-    if rate_hz < target_hz or rate_hz % target_hz:
-        raise ValueError(f"Cannot convert {rate_hz} Hz to {target_hz} Hz by a whole-number step.")
-    return resample_poly(signal, up=1, down=rate_hz // target_hz)
+    if rate_hz < target_hz:
+        raise ValueError(f"{rate_hz} Hz is below the {target_hz} Hz this project needs.")
+    shared = gcd(rate_hz, target_hz)  # 48,000 to 12,000 is 1/4, and 42,000 to 12,000 is 2/7
+    return resample_poly(signal, up=target_hz // shared, down=rate_hz // shared)
 
 
 def window_starts(signal_length: int, window: int) -> range:
