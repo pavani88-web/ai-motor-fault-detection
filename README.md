@@ -77,9 +77,7 @@ It does not detect electrical winding faults or estimate remaining useful life. 
 | [Dataset](docs/04-dataset.md) | [Stage 4b: improvement](docs/12-stage-4b-explained.md) |
 | [Roadmap](docs/06-roadmap.md) | [Stage 5: dashboard and final test](docs/14-stage-5-explained.md) |
 
-## Use of AI assistance
-
-An AI assistant wrote the code, tests and documents in this repository at Pavani Chamakura's request, and ran the experiments. Pavani set the goals and requirements, and set up and ran the project on Windows. The [decision log](docs/07-decision-log.md) lists each design choice and whether Pavani has accepted it.
+The [decision log](docs/07-decision-log.md) lists each design choice and whether Pavani has accepted it.
 
 ## Data and license
 

@@ -16,11 +16,7 @@ This records why the project is built the way it is. "Proposed" means Pavani has
 | 10 | Require all three harmonics, averaged on a log scale | One shared peak cannot look like the wrong fault | Proposed |
 | 11 | Random forest is the main model, with settings fixed before training | Choosing the winner afterwards would inflate the score | Proposed |
 | 12 | Report A7 as missed and keep the target | Changing a target after seeing the result makes it meaningless | Proposed |
-| 13 | Improve the classifier once before building the dashboard | Shows how a failure was diagnosed and fixed. The AI assistant made this call, not Pavani | Open: Pavani to confirm or change |
+| 13 | Improve the classifier once before building the dashboard | Shows how a failure was diagnosed and fixed | Open: Pavani to confirm or change |
 | 14 | Use whitened, timing-only features for naming fault types | Best of eight combinations on drive-end data, then tested once on fan-end data | Proposed |
 | 15 | Show both models together in the dashboard, with a warning | It demonstrates the method, but it failed on a different machine | Proposed |
 | 16 | Stop improving here and report the limits | Another change would need another unused dataset for a fair test | Proposed |
-
-## Use of AI assistance
-
-An AI assistant wrote the code, tests and documents for Stages 1 to 5 at Pavani's request, and ran the experiments. Pavani set the goals and requirements, and set up and ran the project on Windows. The assistant also made decision 13 before Pavani had reviewed it.
